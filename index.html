@@ -126,10 +126,7 @@ button {cursor:pointer}
     min-height:0;
 }
 
-.hero-left {
-    position:relative;
-    z-index:2;
-}
+.hero-left {position:relative;z-index:2}
 
 .hero-kicker {
     color:var(--gold);
@@ -399,10 +396,7 @@ button {cursor:pointer}
     margin:0;
 }
 
-.panel-actions {
-    display:flex;
-    gap:10px;
-}
+.panel-actions {display:flex;gap:10px}
 
 .panel-body {
     flex:1;
@@ -432,10 +426,7 @@ button {cursor:pointer}
     gap:12px;
 }
 
-.about-edit-area {
-    flex-shrink:0;
-    text-align:right;
-}
+.about-edit-area {flex-shrink:0;text-align:right}
 
 .about-content {
     width:100%;
@@ -470,15 +461,13 @@ button {cursor:pointer}
 
 /* GENERAL CARDS */
 
-.add-area {
-    text-align:center;
-    margin-bottom:28px;
-}
+.add-area {text-align:center;margin-bottom:28px}
 
 .grid {
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
-    gap:23px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px;
+    align-items:start;
 }
 
 .item-card {
@@ -565,6 +554,67 @@ button {cursor:pointer}
     letter-spacing:2px;
 }
 
+/* MEMBERS */
+
+.members-grid {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:24px;
+    max-width:1200px;
+    margin:0 auto;
+    align-items:stretch;
+}
+
+.member-card {
+    background:linear-gradient(145deg,#451b29,#2d101a);
+    border:1px solid rgba(201,166,109,.4);
+    overflow:hidden;
+    min-width:0;
+    transition:.3s ease;
+}
+
+.member-card:hover {
+    transform:translateY(-5px);
+    border-color:var(--gold);
+    box-shadow:0 15px 35px #0006;
+}
+
+.member-card > img {
+    display:block;
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    cursor:pointer;
+    border-bottom:1px solid var(--line);
+}
+
+.member-info {padding:17px 18px 19px}
+
+.member-info h3 {
+    font-family:"Playfair Display",serif;
+    font-size:19px;
+    font-weight:500;
+    color:var(--gold-light);
+    margin:0 0 9px;
+}
+
+.member-position {
+    display:inline-block;
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+}
+
+.member-info p {
+    color:#c9b2aa;
+    font-size:11px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    margin:5px 0 0;
+}
+
 /* ALBUM DESIGN */
 
 .album-card {
@@ -598,9 +648,7 @@ button {cursor:pointer}
     filter:saturate(.85);
 }
 
-.album-card:hover .album-cover img {
-    transform:scale(1.06);
-}
+.album-card:hover .album-cover img {transform:scale(1.06)}
 
 .album-cover:after {
     content:"";
@@ -644,7 +692,7 @@ button {cursor:pointer}
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
     gap:32px 25px;
-    align-items:center;
+    align-items:start;
     padding:20px 8px 35px;
 }
 
@@ -713,22 +761,49 @@ button {cursor:pointer}
 
 /* VIDEOS */
 
+.video-card {height:auto!important;align-self:start}
+
 .video-frame {
     width:100%;
     aspect-ratio:16/9;
-    background:#12060a;
+    background:#000;
+    border-radius:14px;
     overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
 .video-frame video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #000;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
-.video-card .item-info {padding:20px}
+.video-frame.portrait-video {
+    width:100%;
+    aspect-ratio:3/4!important;
+    height:auto!important;
+    max-height:380px;
+}
+
+.video-frame.portrait-video video {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.video-frame.landscape-video {
+    width:100%;
+    aspect-ratio:16/9!important;
+}
+
+.video-frame.landscape-video video {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
 
 /* FORM MODAL */
 
@@ -788,29 +863,15 @@ button {cursor:pointer}
 }
 
 #dynamicFields input:focus,
-#dynamicFields textarea:focus {
-    border-color:var(--gold);
-}
+#dynamicFields textarea:focus {border-color:var(--gold)}
 
-#dynamicFields textarea {
-    min-height:110px;
-    resize:vertical;
-}
-
+#dynamicFields textarea {min-height:110px;resize:vertical}
 #dynamicFields input[type="file"] {font-size:11px}
 
-.form-buttons {
-    display:flex;
-    gap:10px;
-    margin-top:20px;
-}
-
+.form-buttons {display:flex;gap:10px;margin-top:20px}
 .form-buttons button {flex:1}
 
-#formStatus {
-    margin:12px 0;
-    line-height:1.5;
-}
+#formStatus {margin:12px 0;line-height:1.5}
 
 /* LIGHTBOX */
 
@@ -851,11 +912,7 @@ button {cursor:pointer}
     font-size:28px;
 }
 
-.lightbox-arrow:hover {
-    background:var(--gold);
-    color:var(--bg);
-}
-
+.lightbox-arrow:hover {background:var(--gold);color:var(--bg)}
 .lightbox-prev {left:25px}
 .lightbox-next {right:25px}
 
@@ -879,12 +936,19 @@ button {cursor:pointer}
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
-    #home {
-        height:auto;
-        min-height:100vh;
+@media(max-width:900px) {
+    .members-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        max-width:750px;
     }
 
+    #panelBody .grid:has(.album-card) {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:850px) {
+    #home {height:auto;min-height:100vh}
     .topbar {flex-direction:column}
     .nav {justify-content:center}
 
@@ -903,11 +967,7 @@ button {cursor:pointer}
         margin-top:20px;
     }
 
-    .panel-header {
-        padding:15px;
-        flex-wrap:wrap;
-    }
-
+    .panel-header {padding:15px;flex-wrap:wrap}
     .panel-body {padding:25px 16px}
     .panel-body.about-panel-body {padding:10px 16px}
     .about-layout {gap:8px}
@@ -921,6 +981,10 @@ button {cursor:pointer}
     .about-content-text p {margin-bottom:7px}
 }
 
+@media(max-width:768px) {
+    .video-frame.portrait-video {max-height:320px}
+}
+
 @media(max-width:600px) {
     .photo-grid {
         grid-template-columns:repeat(2,minmax(0,1fr));
@@ -930,11 +994,7 @@ button {cursor:pointer}
     .photo-only-card img {height:180px}
     .panel-body.about-panel-body {overflow-y:auto}
 
-    .about-content {
-        font-size:12px;
-        line-height:1.55;
-    }
-
+    .about-content {font-size:12px;line-height:1.55}
     #formModal {padding:12px}
 
     .form-box {
@@ -962,6 +1022,13 @@ button {cursor:pointer}
         gap:12px;
     }
 
+    .members-grid {
+        grid-template-columns:1fr;
+        max-width:340px;
+        gap:18px;
+    }
+
+    .member-card > img {height:220px}
     .album-cover {height:195px}
     .panel-header h2 {font-size:15px}
 
@@ -976,10 +1043,7 @@ button {cursor:pointer}
     .lightbox-prev {left:7px}
     .lightbox-next {right:7px}
 
-    .about-content {
-        padding:14px 15px;
-        font-size:11px;
-    }
+    .about-content {padding:14px 15px;font-size:11px}
 }
 
 @media(max-height:750px) and (min-width:851px) {
@@ -1000,6 +1064,54 @@ button {cursor:pointer}
 
     .about-content-text p {margin-bottom:6px}
 }
+
+/* ALBUM CARD SIZE */
+
+#panelBody .grid:has(.album-card) {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:25px;
+    align-items:start;
+}
+
+#panelBody .album-card {width:100%;min-width:0}
+#panelBody .album-cover {height:300px}
+#panelBody .album-info {padding:20px}
+#panelBody .album-info h3 {font-size:19px}
+#panelBody .album-info p {font-size:11px}
+
+@media(max-width:900px) {
+    #panelBody .grid:has(.album-card) {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:480px) {
+    #panelBody .grid:has(.album-card) {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+    #panelBody .album-cover {height:150px}
+}
+
+/* MANITO/A PHOTO TITLES */
+
+.manitoa-photo-title {
+    text-align:center;
+    padding:13px 5px 2px;
+    color:var(--gold-light);
+    font-family:"Playfair Display",serif;
+    font-size:15px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+.manitoa-year-label {
+    font-family:Cinzel,serif;
+    color:var(--gold-light);
+    font-size:12px;
+    letter-spacing:2px;
+}
 </style>
 </head>
 
@@ -1014,6 +1126,7 @@ button {cursor:pointer}
 
         <nav class="nav">
             <button onclick="openPanel('gallery')">GALLERY</button>
+            <button onclick="openPanel('manitoa')">MANITO/A</button>
             <button onclick="openPanel('members')">MEMBERS</button>
             <button onclick="openPanel('achievements')">ACHIEVEMENTS</button>
             <button onclick="openPanel('videos')">VIDEOS</button>
@@ -1178,29 +1291,38 @@ const auth = getAuth(app);
 const db = getDatabase(app);
 
 
-/* ==================================================
-   VIDEO LINKS
-
-   ADD YOUR YOUTUBE VIDEOS HERE.
-
-   Example:
-   https://www.youtube.com/watch?v=AbCdEf12345
-
-   You can add as many videos as you want.
-   ================================================== */
+/* VIDEO LINKS */
 
 const VIDEO_LINKS = [
     {
-        title: "FUNDAY 2023",
-        description: "",
-        url: "./funday.mp4"
+        title:"FUNDAY 2023",
+        description:"",
+        url:"./funday.mp4"
     },
     {
-        title: "Family Outing",
-        description: "Our memorable moments together.",
-        url: "Summer-outing.mp4"
+        title:"SUMMER OUTING",
+        description:"",
+        url:"./Summer-outing.mp4"
+    },
+    {
+        title:"DANCE CHRISTMAS PARTY 2026",
+        description:"CHAMPION",
+        url:"./christmas2026.mp4"
+},
+    {
+        title:"FINANCE CHRISTMAS PARTY",
+        description:"2025",
+        url:"./vid_1.mp4"
+},
+    {
+        title:"FINANCE CHRISTMAS PARTY",
+        description:"2025",
+        url:"./vid_2.mp4"
+
+
     }
 ];
+
 
 /* LOGIN USERNAMES */
 
@@ -1222,14 +1344,18 @@ let activePanel = "";
 let currentEditId = null;
 let currentEditType = null;
 let currentAlbumId = null;
+let currentManitoaYear = null;
 let listenersStarted = false;
 
 let lightboxPhotos = [];
 let lightboxIndex = 0;
 
+const MANITOA_YEARS = ["2025","2026"];
+
 const collections = {
     galleryAlbums:{},
     galleryPhotos:{},
+    manitoaPhotos:{},
     members:{},
     achievements:{},
     videos:{},
@@ -1240,6 +1366,7 @@ const collections = {
 
 const titles = {
     gallery:"GALLERY",
+    manitoa:"MANITO/A",
     members:"OUR MEMBERS",
     achievements:"ACHIEVEMENTS",
     videos:"VIDEOS",
@@ -1375,6 +1502,7 @@ window.logout = async function(){
 
         currentRole = null;
         currentAlbumId = null;
+        currentManitoaYear = null;
 
         alert("You have logged out.");
         updateLoginButtons();
@@ -1397,6 +1525,7 @@ function startListeners(){
     [
         "galleryAlbums",
         "galleryPhotos",
+        "manitoaPhotos",
         "members",
         "achievements"
     ].forEach(type=>{
@@ -1406,6 +1535,10 @@ function startListeners(){
             if(activePanel === "gallery" &&
                (type === "galleryAlbums" || type === "galleryPhotos")){
                 renderPanel("gallery");
+            }
+
+            if(activePanel === "manitoa" && type === "manitoaPhotos"){
+                renderPanel("manitoa");
             }
 
             if(activePanel === type){
@@ -1431,6 +1564,7 @@ function startListeners(){
 window.openPanel = function(type){
     activePanel = type;
     currentAlbumId = null;
+    currentManitoaYear = null;
 
     document.getElementById("contentPanel")
         .classList.remove("hidden");
@@ -1444,6 +1578,7 @@ window.closePanel = function(){
 
     activePanel = "";
     currentAlbumId = null;
+    currentManitoaYear = null;
 };
 
 function escapeHTML(value=""){
@@ -1523,6 +1658,8 @@ function renderPanel(type){
     document.getElementById("panelTitle").textContent =
         type === "gallery" && currentAlbumId
         ? collections.galleryAlbums[currentAlbumId]?.title || "ALBUM"
+        : type === "manitoa" && currentManitoaYear
+        ? "MANITO/A " + currentManitoaYear
         : titles[type];
 
     const isAdmin = currentRole === "admin";
@@ -1557,6 +1694,11 @@ function renderPanel(type){
         return;
     }
 
+    if(type === "manitoa"){
+        renderManitoa(body,html,isAdmin);
+        return;
+    }
+
     if(type === "about"){
         const aboutText =
             collections.about?.text || "Welcome to Finance Family!";
@@ -1584,11 +1726,6 @@ function renderPanel(type){
         return;
     }
 
-    /*
-       VIDEOS ARE READ FROM VIDEO_LINKS ABOVE.
-       OTHER CONTENT IS READ FROM FIREBASE.
-    */
-
     if(isAdmin && type !== "videos"){
         html += `
             <div class="add-area">
@@ -1614,48 +1751,81 @@ function renderPanel(type){
         return;
     }
 
-    html += `<div class="grid">`;
+    html += `<div class="${type === "members" ? "members-grid" : "grid"}">`;
 
     entries.forEach(([id,item])=>{
 
-        /* VIDEO DISPLAY */
+        if(type === "videos"){
+            html += `
+                <article class="item-card video-card">
 
+                    <div class="video-frame">
+                        <video
+                            controls
+                            preload="metadata"
+                            playsinline
+                            onloadedmetadata="
+                                const frame = this.parentElement;
+                                const ratio = this.videoWidth / this.videoHeight;
 
-/* VIDEO DISPLAY */
+                                if (ratio < 1) {
+                                    frame.classList.add('portrait-video');
+                                    frame.classList.remove('landscape-video');
+                                } else {
+                                    frame.classList.add('landscape-video');
+                                    frame.classList.remove('portrait-video');
+                                }
+                            "
+                        >
+                            <source src="${escapeHTML(item.url)}" type="video/mp4">
+                            Your browser does not support video playback.
+                        </video>
+                    </div>
 
-if(type === "videos"){
-    html += `
-        <article class="item-card video-card">
+                    <div class="item-info">
+                        <h3>${escapeHTML(item.title)}</h3>
+                        <p>${escapeHTML(item.description || "")}</p>
+                    </div>
 
-            <div class="video-frame">
-                <video
-                    controls
-                    preload="metadata"
-                    style="width:100%;height:100%;object-fit:contain;">
+                </article>
+            `;
 
-                    <source
-                        src="${escapeHTML(item.url)}"
-                        type="video/mp4">
-
-                    Your browser does not support video playback.
-                </video>
-            </div>
-
-            <div class="item-info">
-                <h3>${escapeHTML(item.title)}</h3>
-                <p>${escapeHTML(item.description || "")}</p>
-            </div>
-
-        </article>
-    `;
-
-    return;
-}
-
-
-        /* MEMBERS AND ACHIEVEMENTS */
+            return;
+        }
 
         const image = item.imageData || item.photoURL || "";
+
+        if(type === "members"){
+            html += `
+                <article class="member-card">
+
+                    ${image ? `
+                        <img
+                            src="${image}"
+                            alt="${escapeHTML(item.name || "Member")}"
+                            onclick="viewImage('${type}','${id}')"
+                        >
+                    ` : ""}
+
+                    <div class="member-info">
+                        <h3>${escapeHTML(item.name || "Unnamed Member")}</h3>
+
+                        ${item.position ? `
+                            <div class="member-position">
+                                ${escapeHTML(item.position)}
+                            </div>
+                        ` : ""}
+
+                        <p>${escapeHTML(item.description || "")}</p>
+
+                        ${adminButtons(type,id)}
+                    </div>
+
+                </article>
+            `;
+
+            return;
+        }
 
         html += `
             <article class="item-card">
@@ -1670,15 +1840,12 @@ if(type === "videos"){
                 <div class="item-info">
                     <h3>${escapeHTML(item.name || item.title || "Untitled")}</h3>
 
-                    ${item.position ? `
-                        <div class="item-date">${escapeHTML(item.position)}</div>
-                    ` : ""}
-
                     ${item.date ? `
                         <div class="item-date">${escapeHTML(item.date)}</div>
                     ` : ""}
 
                     <p>${escapeHTML(item.description || "")}</p>
+
                     ${adminButtons(type,id)}
                 </div>
             </article>
@@ -1800,10 +1967,14 @@ function renderGallery(body,html,isAdmin){
                      onclick="openAlbum('${id}')">
 
                 <div class="album-cover">
-                    <img
-                        src="${album.coverImageData || ''}"
-                        alt="${escapeHTML(album.title)}"
-                    >
+                    ${album.coverImageData ? `
+                        <img
+                            src="${album.coverImageData}"
+                            alt="${escapeHTML(album.title)}"
+                        >
+                    ` : `
+                        <div class="photo-placeholder">FINANCE<br>FAMILY</div>
+                    `}
                 </div>
 
                 <div class="album-info">
@@ -1836,6 +2007,296 @@ function renderGallery(body,html,isAdmin){
     html += `</div>`;
     body.innerHTML = html;
 }
+
+
+/* ==========================================
+   MANITO/A - 2025 AND 2026 ALBUMS
+========================================== */
+
+function renderManitoa(body,html,isAdmin){
+
+    /* IF A YEAR IS OPEN */
+
+    if(currentManitoaYear){
+
+        const photos =
+            collections.manitoaPhotos?.[currentManitoaYear] || {};
+
+        const entries = Object.entries(photos)
+            .filter(([,photo])=>photo && photo.imageData);
+
+        html += `
+            <button class="outline-btn back-albums"
+                    onclick="backToManitoaYears()">
+                ← BACK TO YEARS
+            </button>
+
+            <div class="panel-intro">
+                <h2>MANITO/A ${currentManitoaYear}</h2>
+                <p>OUR CHRISTMAS GIFT EXCHANGE MEMORIES</p>
+            </div>
+
+            ${isAdmin ? `
+                <div class="add-area">
+                    <button class="primary-btn"
+                            onclick="openManitoaPhotoForm()">
+                        + ADD PHOTO
+                    </button>
+                </div>
+            ` : ""}
+        `;
+
+        if(!entries.length){
+            html += `
+                <div class="empty">
+                    <h3>NO PHOTOS YET</h3>
+                    <p>Memories from ${currentManitoaYear} will appear here.</p>
+                </div>
+            `;
+
+            body.innerHTML = html;
+            return;
+        }
+
+        html += `<div class="photo-grid">`;
+
+        entries.forEach(([id,photo])=>{
+            html += `
+                <article class="photo-only-card">
+
+                    <img
+                        src="${photo.imageData}"
+                        alt="${escapeHTML(photo.title || "Manito/A memory")}"
+                        onclick="viewManitoaPhoto('${id}')"
+                    >
+
+                    <div class="manitoa-photo-title">
+                        ${escapeHTML(photo.title || "Untitled Memory")}
+                    </div>
+
+                    ${isAdmin ? `
+                        <div class="admin-actions">
+                            <button type="button"
+                                    onclick="editManitoaPhoto('${id}')">
+                                EDIT
+                            </button>
+
+                            <button type="button"
+                                    class="delete"
+                                    onclick="deleteManitoaPhoto('${id}')">
+                                DELETE
+                            </button>
+                        </div>
+                    ` : ""}
+
+                </article>
+            `;
+        });
+
+        html += `</div>`;
+        body.innerHTML = html;
+        return;
+    }
+
+    /* YEAR ALBUM SELECTION */
+
+    html += `
+        <div class="panel-intro">
+            <h2>MANITO/A MEMORIES</h2>
+            <p>EVERY GIFT HAS A STORY. EVERY YEAR HAS A MEMORY.</p>
+        </div>
+
+        <div class="grid">
+    `;
+
+    MANITOA_YEARS.forEach(year=>{
+
+        const photos =
+            collections.manitoaPhotos?.[year] || {};
+
+        const entries = Object.values(photos)
+            .filter(photo=>photo && photo.imageData);
+
+        const cover = entries.length
+            ? entries[0].imageData
+            : "";
+
+        html += `
+            <article class="album-card"
+                     onclick="openManitoaYear('${year}')">
+
+                <div class="album-cover">
+                    ${cover ? `
+                        <img src="${cover}" alt="Manito/A ${year}">
+                    ` : `
+                        <div class="photo-placeholder">
+                            MANITO/A<br>${year}
+                        </div>
+                    `}
+                </div>
+
+                <div class="album-info">
+                    <h3>MANITO/A ${year}</h3>
+
+                    <p>Christmas Gift Exchange Memories</p>
+
+                    <div class="album-count">
+                        ${entries.length}
+                        PHOTO${entries.length === 1 ? "" : "S"}
+                    </div>
+                </div>
+
+            </article>
+        `;
+    });
+
+    html += `</div>`;
+    body.innerHTML = html;
+}
+
+
+/* OPEN MANITO/A YEAR */
+
+window.openManitoaYear = function(year){
+
+    year = String(year);
+
+    if(!MANITOA_YEARS.includes(year)) return;
+
+    currentManitoaYear = year;
+
+    renderPanel("manitoa");
+
+    document.getElementById("panelBody").scrollTop = 0;
+};
+
+
+/* BACK TO MANITO/A YEAR ALBUMS */
+
+window.backToManitoaYears = function(){
+
+    currentManitoaYear = null;
+
+    renderPanel("manitoa");
+
+    document.getElementById("panelBody").scrollTop = 0;
+};
+
+
+/* ADD MANITO/A PHOTO */
+
+window.openManitoaPhotoForm = async function(){
+
+    if(!await verifyAdmin()) return;
+
+    if(!currentManitoaYear) return;
+
+    showForm("ADD MANITO/A PHOTO",`
+        <label>Photo Title</label>
+        <input
+            name="photoTitle"
+            type="text"
+            placeholder="Enter a title for this photo"
+            required
+        >
+
+        <label>Select Photo</label>
+        <input
+            name="photo"
+            type="file"
+            accept="image/*"
+            required
+        >
+
+        <p style="font-size:11px;color:#c0a9a0">
+            Upload one photo with its own title. Repeat this process
+            to add more photos.
+        </p>
+    `,"manitoaPhoto");
+};
+
+
+/* EDIT MANITO/A PHOTO */
+
+window.editManitoaPhoto = async function(id){
+
+    if(!await verifyAdmin()) return;
+
+    const photo =
+        collections.manitoaPhotos?.[currentManitoaYear]?.[id];
+
+    if(!photo) return;
+
+    showForm("EDIT MANITO/A PHOTO",`
+        <label>Photo Title</label>
+        <input
+            name="photoTitle"
+            type="text"
+            value="${escapeHTML(photo.title || "")}"
+            required
+        >
+
+        <label>Replace Photo (optional)</label>
+        <input
+            name="photo"
+            type="file"
+            accept="image/*"
+        >
+
+        <p style="font-size:11px;color:#c0a9a0">
+            Leave the photo field empty if you only want to edit the title.
+        </p>
+    `,"manitoaEditPhoto",id);
+};
+
+
+/* DELETE MANITO/A PHOTO */
+
+window.deleteManitoaPhoto = async function(id){
+
+    if(!await verifyAdmin()) return;
+
+    if(!confirm("Are you sure you want to delete this photo?")){
+        return;
+    }
+
+    try {
+        await remove(
+            ref(
+                db,
+                "manitoaPhotos/" +
+                currentManitoaYear +
+                "/" +
+                id
+            )
+        );
+    } catch(error){
+        console.error(error);
+        alert("Unable to delete photo: " + error.message);
+    }
+};
+
+
+/* VIEW MANITO/A PHOTO */
+
+window.viewManitoaPhoto = function(id){
+
+    const photos =
+        collections.manitoaPhotos?.[currentManitoaYear] || {};
+
+    const entries = Object.values(photos)
+        .filter(photo=>photo && photo.imageData);
+
+    lightboxPhotos = entries.map(photo=>photo.imageData);
+
+    const clickedPhoto = photos[id]?.imageData;
+
+    lightboxIndex = lightboxPhotos.indexOf(clickedPhoto);
+
+    if(lightboxIndex < 0) lightboxIndex = 0;
+
+    showLightbox();
+};
 
 
 /* ALBUM NAVIGATION */
@@ -2284,6 +2745,99 @@ document.getElementById("contentForm")
             return;
         }
 
+
+        /* SAVE MANITO/A PHOTO */
+
+        if(type === "manitoaPhoto"){
+
+            if(!currentManitoaYear){
+                throw new Error("Please select a year first.");
+            }
+
+            const photoTitle = String(
+                formData.get("photoTitle") || ""
+            ).trim();
+
+            const file = form.querySelector('[name="photo"]')
+                ?.files?.[0];
+
+            if(!photoTitle){
+                throw new Error("Please enter a photo title.");
+            }
+
+            if(!file){
+                throw new Error("Please select a photo.");
+            }
+
+            status.textContent = "Processing photo...";
+
+            const imageData = await compressImage(file);
+
+            status.textContent = "Saving photo...";
+
+            const photoRef = push(
+                ref(db,"manitoaPhotos/"+currentManitoaYear)
+            );
+
+            await set(photoRef,{
+                title:photoTitle,
+                imageData,
+                createdAt:Date.now(),
+                updatedAt:Date.now()
+            });
+
+            closeForm();
+            return;
+        }
+
+
+        /* EDIT MANITO/A PHOTO */
+
+        if(type === "manitoaEditPhoto"){
+
+            if(!currentManitoaYear || !currentEditId){
+                throw new Error("Photo not found.");
+            }
+
+            const photoTitle = String(
+                formData.get("photoTitle") || ""
+            ).trim();
+
+            if(!photoTitle){
+                throw new Error("Please enter a photo title.");
+            }
+
+            const payload = {
+                title:photoTitle,
+                updatedAt:Date.now()
+            };
+
+            const file = form.querySelector('[name="photo"]')
+                ?.files?.[0];
+
+            if(file){
+                status.textContent = "Processing replacement photo...";
+                payload.imageData = await compressImage(file);
+            }
+
+            status.textContent = "Updating photo...";
+
+            await update(
+                ref(
+                    db,
+                    "manitoaPhotos/" +
+                    currentManitoaYear +
+                    "/" +
+                    currentEditId
+                ),
+                payload
+            );
+
+            closeForm();
+            return;
+        }
+
+
         /* SAVE ALBUM PHOTOS */
 
         if(type === "albumPhotos"){
@@ -2322,6 +2876,7 @@ document.getElementById("contentForm")
             return;
         }
 
+
         /* SAVE ABOUT */
 
         if(type === "about"){
@@ -2336,6 +2891,7 @@ document.getElementById("contentForm")
             closeForm();
             return;
         }
+
 
         /* SAVE OTHER CONTENT */
 
@@ -2438,7 +2994,7 @@ window.deleteAlbum = async function(id){
 };
 
 
-/* DELETE PHOTO */
+/* DELETE GALLERY PHOTO */
 
 window.deleteAlbumPhoto = async function(albumId,photoId){
     if(!await verifyAdmin()) return;
