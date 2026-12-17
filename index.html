@@ -1,0 +1,2509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINANCE FAMILY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#210b12;
+    --bg2:#2c1019;
+    --panel:#38141f;
+    --panel2:#451a27;
+    --wine:#70283b;
+    --wine-light:#914354;
+    --gold:#c9a66d;
+    --gold-light:#e5cb9d;
+    --cream:#f5e9d9;
+    --muted:#c0a9a0;
+    --line:rgba(211,177,125,.25);
+}
+
+* {box-sizing:border-box}
+
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:"DM Sans",sans-serif;
+}
+
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+
+/* HOME */
+
+#home {
+    min-height:100vh;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    position:relative;
+    background:
+      radial-gradient(ellipse at 80% 45%,#54202e 0%,transparent 45%),
+      linear-gradient(125deg,#1d080e,#35121e 55%,#200910);
+}
+
+#home:before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.15;
+    background-image:radial-gradient(#e4c48d .7px,transparent .7px);
+    background-size:5px 5px;
+}
+
+.topbar {
+    position:relative;
+    z-index:2;
+    padding:23px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+}
+
+.logo {
+    font-family:Cinzel,serif;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:3px;
+    color:var(--gold-light);
+    white-space:nowrap;
+}
+
+.nav {
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:5px;
+}
+
+.nav button {
+    background:transparent;
+    color:var(--cream);
+    border:1px solid transparent;
+    padding:11px 13px;
+    font-size:9px;
+    letter-spacing:1.5px;
+    transition:.25s;
+}
+
+.nav button:hover {
+    color:var(--gold-light);
+    border-bottom-color:var(--gold);
+}
+
+.nav .login-nav {
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+    padding:11px 19px;
+}
+
+.nav .login-nav:hover {
+    background:var(--gold);
+    color:var(--bg);
+}
+
+.hero {
+    flex:1;
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:25px;
+    padding:35px 9%;
+    min-height:0;
+}
+
+.hero-left {
+    position:relative;
+    z-index:2;
+}
+
+.hero-kicker {
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:6px;
+    margin-bottom:25px;
+}
+
+.hero h1 {
+    font-family:Cinzel,serif;
+    font-size:clamp(48px,7vw,94px);
+    line-height:1.08;
+    font-weight:500;
+    letter-spacing:3px;
+    margin:0;
+}
+
+.hero h1 span {color:var(--gold)}
+
+.hero-line {
+    height:1px;
+    width:100px;
+    background:var(--gold);
+    margin:30px 0;
+}
+
+.hero p {
+    max-width:470px;
+    font-family:"Playfair Display",serif;
+    font-size:20px;
+    line-height:1.8;
+    color:#e8d4c8;
+}
+
+.hero-note {
+    margin-top:34px;
+    color:var(--gold-light);
+    font-size:10px;
+    letter-spacing:4px;
+}
+
+/* HOMEPAGE PHOTO COLLAGE */
+
+.hero-art {
+    position:relative;
+    width:min(100%,490px);
+    height:460px;
+    justify-self:center;
+}
+
+.photo-frame {
+    position:absolute;
+    padding:9px;
+    background:#49202a;
+    border:1px solid var(--gold);
+    box-shadow:0 22px 50px rgba(0,0,0,.4);
+}
+
+.photo-frame img {
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    filter:saturate(.85);
+}
+
+.photo-frame.main {
+    width:68%;
+    height:83%;
+    left:16%;
+    top:7%;
+    z-index:2;
+    transform:rotate(-3deg);
+}
+
+.photo-frame.small-one {
+    width:42%;
+    height:48%;
+    left:0;
+    bottom:1%;
+    z-index:3;
+    transform:rotate(-10deg);
+}
+
+.photo-frame.small-two {
+    width:39%;
+    height:43%;
+    right:0;
+    top:0;
+    z-index:1;
+    transform:rotate(8deg);
+}
+
+.photo-frame:after {
+    content:"";
+    position:absolute;
+    inset:5px;
+    border:1px solid rgba(225,194,139,.3);
+    pointer-events:none;
+}
+
+.photo-placeholder {
+    display:grid;
+    place-items:center;
+    width:100%;
+    height:100%;
+    color:var(--gold);
+    font-family:Cinzel,serif;
+    text-align:center;
+    font-size:11px;
+    letter-spacing:2px;
+    background:linear-gradient(145deg,#612637,#291019);
+}
+
+.collage-caption {
+    position:absolute;
+    z-index:4;
+    right:4%;
+    bottom:2%;
+    font-family:"Playfair Display",serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--gold-light);
+}
+
+.footer {
+    position:relative;
+    z-index:2;
+    padding:17px;
+    text-align:center;
+    border-top:1px solid var(--line);
+    font-size:9px;
+    letter-spacing:4px;
+    color:var(--muted);
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    background:var(--gold);
+    color:#281018;
+    border:1px solid var(--gold);
+    padding:12px 20px;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    transition:.25s;
+}
+
+.primary-btn:hover {
+    background:var(--gold-light);
+    border-color:var(--gold-light);
+}
+
+.primary-btn:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.outline-btn {
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+    padding:10px 16px;
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+.outline-btn:hover {
+    background:var(--gold);
+    color:var(--bg);
+}
+
+.cancel-btn {
+    background:transparent;
+    border:0;
+    color:var(--muted);
+    margin-top:15px;
+    font-size:12px;
+}
+
+/* LOGIN */
+
+#loginScreen {
+    position:fixed;
+    inset:0;
+    z-index:30;
+    background:rgba(10,3,6,.88);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.login-box {
+    width:100%;
+    max-width:400px;
+    padding:40px 32px;
+    background:linear-gradient(145deg,#451b29,#281019);
+    border:1px solid var(--gold);
+    box-shadow:0 25px 70px #0009;
+    text-align:center;
+}
+
+.login-box h2 {
+    font-family:Cinzel,serif;
+    letter-spacing:3px;
+    color:var(--gold-light);
+    margin:0 0 10px;
+}
+
+.login-box p {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+.login-box input {
+    width:100%;
+    padding:13px;
+    margin:7px 0;
+    color:var(--cream);
+    background:#210d15;
+    border:1px solid var(--line);
+}
+
+.login-box input::placeholder {color:#a88c89}
+.login-box .primary-btn {width:100%;margin-top:15px}
+
+.status {
+    min-height:18px;
+    margin-top:12px;
+    font-size:12px;
+    color:var(--gold-light);
+}
+
+/* CONTENT PANEL */
+
+#contentPanel {
+    position:fixed;
+    inset:0;
+    z-index:10;
+    display:flex;
+    flex-direction:column;
+    background:
+      radial-gradient(ellipse at 50% 0%,#481b2a 0%,transparent 55%),
+      var(--bg);
+    overflow:hidden;
+}
+
+.panel-header {
+    flex-shrink:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:19px 5%;
+    background:#18070d;
+    border-bottom:1px solid var(--line);
+}
+
+.panel-header h2 {
+    font-family:Cinzel,serif;
+    font-size:19px;
+    letter-spacing:3px;
+    color:var(--gold-light);
+    margin:0;
+}
+
+.panel-actions {
+    display:flex;
+    gap:10px;
+}
+
+.panel-body {
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    padding:35px 6%;
+}
+
+/* ABOUT US */
+
+.panel-body.about-panel-body {
+    overflow:hidden;
+    padding:12px 5% 18px;
+    display:flex;
+    flex-direction:column;
+}
+
+.about-layout {
+    width:100%;
+    max-width:1150px;
+    height:100%;
+    min-height:0;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+}
+
+.about-edit-area {
+    flex-shrink:0;
+    text-align:right;
+}
+
+.about-content {
+    width:100%;
+    max-width:1050px;
+    max-height:100%;
+    min-height:0;
+    margin:0 auto;
+    padding:20px clamp(20px,3.5vw,42px);
+    background:linear-gradient(145deg,#451b29,#281019);
+    border:1px solid var(--gold);
+    text-align:center;
+    line-height:1.55;
+    white-space:pre-wrap;
+    color:#e9d6c8;
+    box-shadow:0 20px 50px #0004;
+    font-size:clamp(11px,1.1vw,14px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.about-content-text {
+    width:100%;
+    max-width:900px;
+    margin:auto;
+}
+
+.about-content-text p {margin:0 0 10px}
+.about-content-text p:last-child {margin-bottom:0}
+.about-content-text strong {color:var(--gold-light)}
+.about-content-text em {color:var(--gold)}
+
+/* GENERAL CARDS */
+
+.add-area {
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:23px;
+}
+
+.item-card {
+    background:linear-gradient(145deg,#451b29,#2d101a);
+    border:1px solid var(--line);
+    overflow:hidden;
+    transition:.3s;
+}
+
+.item-card:hover {
+    transform:translateY(-5px);
+    border-color:var(--gold);
+    box-shadow:0 18px 35px #0005;
+}
+
+.item-card > img {
+    display:block;
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+.item-info {padding:20px}
+
+.item-info h3 {
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+    font-weight:500;
+    color:var(--gold-light);
+    margin:0 0 8px;
+}
+
+.item-info p {
+    color:#c9b2aa;
+    font-size:12px;
+    line-height:1.8;
+    white-space:pre-wrap;
+}
+
+.item-date {
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:1px;
+    margin:7px 0;
+}
+
+.admin-actions {
+    display:flex;
+    gap:8px;
+    margin-top:15px;
+}
+
+.admin-actions button {
+    flex:1;
+    padding:9px;
+    border:1px solid var(--gold);
+    background:transparent;
+    color:var(--gold-light);
+    font-size:10px;
+}
+
+.admin-actions button:hover {
+    background:var(--gold);
+    color:var(--bg);
+}
+
+.admin-actions button.delete {
+    border-color:#a75c66;
+    color:#e3a2a2;
+}
+
+.empty {
+    grid-column:1/-1;
+    padding:65px 20px;
+    text-align:center;
+    color:var(--muted);
+    border:1px dashed var(--line);
+}
+
+.empty h3 {
+    font-family:Cinzel,serif;
+    color:var(--gold-light);
+    letter-spacing:2px;
+}
+
+/* ALBUM DESIGN */
+
+.album-card {
+    position:relative;
+    background:#2e101a;
+    border:1px solid var(--line);
+    overflow:hidden;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.album-card:hover {
+    transform:translateY(-7px);
+    border-color:var(--gold);
+    box-shadow:0 20px 40px #0007;
+}
+
+.album-cover {
+    height:250px;
+    position:relative;
+    padding:10px;
+    overflow:hidden;
+    background:#421927;
+}
+
+.album-cover img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+    filter:saturate(.85);
+}
+
+.album-card:hover .album-cover img {
+    transform:scale(1.06);
+}
+
+.album-cover:after {
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px solid rgba(226,194,135,.55);
+    pointer-events:none;
+}
+
+.album-info {
+    padding:20px;
+    border-top:1px solid var(--line);
+}
+
+.album-info h3 {
+    font-family:"Playfair Display",serif;
+    color:var(--gold-light);
+    font-size:22px;
+    font-weight:500;
+    margin:0 0 8px;
+}
+
+.album-info p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.album-count {
+    margin-top:12px;
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.back-albums {margin-bottom:25px}
+
+/* ALBUM PHOTOS */
+
+.photo-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:32px 25px;
+    align-items:center;
+    padding:20px 8px 35px;
+}
+
+.photo-only-card {
+    position:relative;
+    padding:12px 12px 17px;
+    background:linear-gradient(145deg,#552331,#35131e);
+    border:1px solid rgba(201,166,109,.55);
+    box-shadow:0 12px 28px rgba(0,0,0,.4);
+    overflow:visible;
+    transition:transform .35s,box-shadow .35s;
+    transform:rotate(-1.5deg);
+}
+
+.photo-only-card:nth-child(4n+2) {transform:rotate(2deg)}
+.photo-only-card:nth-child(4n+3) {transform:rotate(-2.5deg)}
+.photo-only-card:nth-child(4n+4) {transform:rotate(1.5deg)}
+
+.photo-only-card:hover {
+    transform:rotate(0deg) scale(1.045);
+    z-index:3;
+    box-shadow:0 22px 45px rgba(0,0,0,.65);
+    border-color:var(--gold-light);
+}
+
+.photo-only-card img {
+    display:block;
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    cursor:pointer;
+    filter:saturate(.88);
+    transition:filter .35s,transform .35s;
+}
+
+.photo-only-card:hover img {
+    filter:saturate(1.08) brightness(1.05);
+}
+
+.photo-only-card::after {
+    content:"FINANCE FAMILY";
+    display:block;
+    padding-top:13px;
+    color:var(--gold-light);
+    font-family:"Playfair Display",serif;
+    font-size:10px;
+    font-style:italic;
+    letter-spacing:2px;
+    text-align:center;
+}
+
+.photo-delete {
+    position:absolute;
+    right:17px;
+    top:17px;
+    z-index:4;
+}
+
+.photo-delete button {
+    background:rgba(30,5,12,.9);
+    border:1px solid #d18b8b;
+    color:#f0bcbc;
+    padding:8px 12px;
+    font-size:9px;
+}
+
+/* VIDEOS */
+
+.video-frame {
+    width:100%;
+    aspect-ratio:16/9;
+    background:#12060a;
+    overflow:hidden;
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.video-card .item-info {padding:20px}
+
+/* FORM MODAL */
+
+#formModal {
+    position:fixed;
+    inset:0;
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(8,2,5,.88);
+    overflow-y:auto;
+}
+
+.form-box {
+    width:100%;
+    max-width:520px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:30px;
+    background:linear-gradient(145deg,#451b29,#281019);
+    border:1px solid var(--gold);
+    box-shadow:0 25px 70px #0009;
+}
+
+.form-box h3 {
+    margin:0 0 22px;
+    font-family:Cinzel,serif;
+    color:var(--gold-light);
+    letter-spacing:2px;
+    font-size:19px;
+}
+
+#dynamicFields {
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+#dynamicFields label {
+    color:var(--gold-light);
+    font-size:11px;
+    letter-spacing:1px;
+    margin-top:8px;
+}
+
+#dynamicFields input,
+#dynamicFields textarea {
+    width:100%;
+    padding:12px;
+    background:#210d15;
+    border:1px solid var(--line);
+    color:var(--cream);
+    outline:none;
+    border-radius:0;
+}
+
+#dynamicFields input:focus,
+#dynamicFields textarea:focus {
+    border-color:var(--gold);
+}
+
+#dynamicFields textarea {
+    min-height:110px;
+    resize:vertical;
+}
+
+#dynamicFields input[type="file"] {font-size:11px}
+
+.form-buttons {
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.form-buttons button {flex:1}
+
+#formStatus {
+    margin:12px 0;
+    line-height:1.5;
+}
+
+/* LIGHTBOX */
+
+#lightbox {
+    position:fixed;
+    inset:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:55px 80px;
+    background:rgba(9,2,5,.97);
+}
+
+#lightboxImage {
+    max-width:85vw;
+    max-height:82vh;
+    object-fit:contain;
+    border:1px solid rgba(201,166,109,.5);
+    padding:5px;
+    background:#35131e;
+    box-shadow:0 20px 70px #000;
+}
+
+.lightbox-arrow {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    background:#3b1422;
+    color:var(--gold-light);
+    font-size:28px;
+}
+
+.lightbox-arrow:hover {
+    background:var(--gold);
+    color:var(--bg);
+}
+
+.lightbox-prev {left:25px}
+.lightbox-next {right:25px}
+
+.close-lightbox {
+    position:absolute;
+    top:15px;
+    right:25px;
+    border:0;
+    background:transparent;
+    color:var(--gold-light);
+    font-size:38px;
+}
+
+.lightbox-counter {
+    position:absolute;
+    bottom:18px;
+    color:var(--gold-light);
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    #home {
+        height:auto;
+        min-height:100vh;
+    }
+
+    .topbar {flex-direction:column}
+    .nav {justify-content:center}
+
+    .hero {
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:35px 20px;
+    }
+
+    .hero-line {margin:25px auto}
+    .hero p {margin:auto}
+
+    .hero-art {
+        height:350px;
+        width:min(100%,390px);
+        margin-top:20px;
+    }
+
+    .panel-header {
+        padding:15px;
+        flex-wrap:wrap;
+    }
+
+    .panel-body {padding:25px 16px}
+    .panel-body.about-panel-body {padding:10px 16px}
+    .about-layout {gap:8px}
+
+    .about-content {
+        padding:16px 22px;
+        font-size:12px;
+        line-height:1.45;
+    }
+
+    .about-content-text p {margin-bottom:7px}
+}
+
+@media(max-width:600px) {
+    .photo-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:22px 13px;
+    }
+
+    .photo-only-card img {height:180px}
+    .panel-body.about-panel-body {overflow-y:auto}
+
+    .about-content {
+        font-size:12px;
+        line-height:1.55;
+    }
+
+    #formModal {padding:12px}
+
+    .form-box {
+        padding:22px 17px;
+        max-height:94vh;
+    }
+
+    .form-buttons {flex-direction:column}
+}
+
+@media(max-width:480px) {
+    .logo {font-size:16px}
+
+    .nav button {
+        font-size:8px;
+        padding:8px;
+    }
+
+    .hero h1 {font-size:48px}
+    .hero p {font-size:17px}
+    .hero-art {height:300px}
+
+    .grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .album-cover {height:195px}
+    .panel-header h2 {font-size:15px}
+
+    #lightbox {padding:55px 48px}
+
+    .lightbox-arrow {
+        width:38px;
+        height:38px;
+        font-size:22px;
+    }
+
+    .lightbox-prev {left:7px}
+    .lightbox-next {right:7px}
+
+    .about-content {
+        padding:14px 15px;
+        font-size:11px;
+    }
+}
+
+@media(max-height:750px) and (min-width:851px) {
+    .panel-header {padding:12px 5%}
+
+    .panel-body.about-panel-body {
+        padding-top:7px;
+        padding-bottom:9px;
+    }
+
+    .about-layout {gap:7px}
+
+    .about-content {
+        padding:12px 28px;
+        font-size:12px;
+        line-height:1.4;
+    }
+
+    .about-content-text p {margin-bottom:6px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE -->
+
+<section id="home">
+
+    <header class="topbar">
+        <div class="logo">FINANCE FAMILY</div>
+
+        <nav class="nav">
+            <button onclick="openPanel('gallery')">GALLERY</button>
+            <button onclick="openPanel('members')">MEMBERS</button>
+            <button onclick="openPanel('achievements')">ACHIEVEMENTS</button>
+            <button onclick="openPanel('videos')">VIDEOS</button>
+            <button onclick="openPanel('about')">ABOUT US</button>
+            <button class="login-nav" id="loginNav" onclick="showLogin()">LOGIN</button>
+            <button class="login-nav hidden" id="logoutNav" onclick="logout()">LOGOUT</button>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div class="hero-left">
+            <div class="hero-kicker">CONNECTED BY PURPOSE</div>
+
+            <h1>FINANCE<br><span>FAMILY.</span></h1>
+
+            <div class="hero-line"></div>
+
+            <p>
+                Different stories, one family.
+                Together we celebrate our journey,
+                our achievements, and every memory we create.
+            </p>
+
+            <div class="hero-note">ONE FAMILY. ENDLESS MEMORIES.</div>
+        </div>
+
+        <div class="hero-art">
+            <div class="photo-frame small-two">
+                <img src="family2.jpg" alt="Family memory"
+                     onerror="this.style.display='none';this.parentElement.innerHTML='<div class=photo-placeholder>OUR<br>MEMORIES</div>'">
+            </div>
+
+            <div class="photo-frame main">
+                <img src="family1.jpg" alt="Finance Family"
+                     onerror="this.style.display='none';this.parentElement.innerHTML='<div class=photo-placeholder>FINANCE<br>FAMILY</div>'">
+            </div>
+
+            <div class="photo-frame small-one">
+                <img src="family3.jpg" alt="Team memory"
+                     onerror="this.style.display='none';this.parentElement.innerHTML='<div class=photo-placeholder>ONE<br>FAMILY</div>'">
+            </div>
+
+            <div class="collage-caption">Together, we grow.</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        FINANCE FAMILY • UNITED WE GROW
+    </footer>
+
+</section>
+
+<!-- LOGIN -->
+
+<div id="loginScreen" class="hidden">
+    <div class="login-box">
+        <h2>WELCOME BACK</h2>
+        <p>Sign in to access the Finance Family website.</p>
+
+        <form id="loginForm">
+            <input id="username" type="text" placeholder="Username" required>
+            <input id="password" type="password" placeholder="Password" required>
+            <button class="primary-btn" type="submit" id="loginButton">LOGIN</button>
+        </form>
+
+        <div class="status" id="loginStatus"></div>
+        <button class="cancel-btn" type="button" onclick="hideLogin()">CANCEL</button>
+    </div>
+</div>
+
+<!-- CONTENT PANEL -->
+
+<section id="contentPanel" class="hidden">
+    <header class="panel-header">
+        <h2 id="panelTitle">GALLERY</h2>
+
+        <div class="panel-actions">
+            <button class="outline-btn" onclick="closePanel()">BACK TO HOME</button>
+            <button class="primary-btn hidden" id="panelLoginButton" onclick="showLogin()">LOGIN</button>
+        </div>
+    </header>
+
+    <main class="panel-body" id="panelBody"></main>
+</section>
+
+<!-- FORM MODAL -->
+
+<div id="formModal" class="hidden">
+    <div class="form-box">
+        <h3 id="formTitle">ADD ITEM</h3>
+
+        <form id="contentForm">
+            <div id="dynamicFields"></div>
+            <div class="status" id="formStatus"></div>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary-btn" id="saveButton">SAVE</button>
+                <button type="button" class="outline-btn" onclick="closeForm()">CANCEL</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PHOTO VIEWER -->
+
+<div id="lightbox" class="hidden" onclick="closeLightbox()">
+    <button class="close-lightbox"
+            onclick="event.stopPropagation();closeLightbox()">×</button>
+
+    <button class="lightbox-arrow lightbox-prev"
+            onclick="event.stopPropagation();changePhoto(-1)">‹</button>
+
+    <img id="lightboxImage"
+         src=""
+         alt="Gallery image"
+         onclick="event.stopPropagation()">
+
+    <button class="lightbox-arrow lightbox-next"
+            onclick="event.stopPropagation();changePhoto(1)">›</button>
+
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<script type="module">
+
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    push,
+    set,
+    update,
+    remove,
+    get,
+    onValue
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBBqU7QlpxSfXzOCLmkEKPhOSf7Wqmnpzc",
+    authDomain: "finance-1bbc7.firebaseapp.com",
+    databaseURL: "https://finance-1bbc7-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "finance-1bbc7",
+    storageBucket: "finance-1bbc7.firebasestorage.app",
+    messagingSenderId: "779540794885",
+    appId: "1:779540794885:web:396fef136a8e3a93e3966c",
+    measurementId: "G-MR07K919QT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+
+/* ==================================================
+   VIDEO LINKS
+
+   ADD YOUR YOUTUBE VIDEOS HERE.
+
+   Example:
+   https://www.youtube.com/watch?v=AbCdEf12345
+
+   You can add as many videos as you want.
+   ================================================== */
+
+const VIDEO_LINKS = [
+    {
+        title: "FUNDAY 2023",
+        description: "",
+        url: "./funday.mp4"
+    },
+    {
+        title: "Family Outing",
+        description: "Our memorable moments together.",
+        url: "Summer-outing.mp4"
+    }
+];
+
+/* LOGIN USERNAMES */
+
+function hiddenEmail(username) {
+    const accounts = {
+        financeadmin:"financeadmin@finance-1bbc7.firebaseapp.com",
+        financemember:"financemember@finance-1bbc7.firebaseapp.com"
+    };
+
+    return accounts[username.toLowerCase().trim()] || "";
+}
+
+
+/* GLOBAL VARIABLES */
+
+let currentUser = null;
+let currentRole = null;
+let activePanel = "";
+let currentEditId = null;
+let currentEditType = null;
+let currentAlbumId = null;
+let listenersStarted = false;
+
+let lightboxPhotos = [];
+let lightboxIndex = 0;
+
+const collections = {
+    galleryAlbums:{},
+    galleryPhotos:{},
+    members:{},
+    achievements:{},
+    videos:{},
+    about:{
+        text:"Welcome to Finance Family! We are one team, one family, and one purpose."
+    }
+};
+
+const titles = {
+    gallery:"GALLERY",
+    members:"OUR MEMBERS",
+    achievements:"ACHIEVEMENTS",
+    videos:"VIDEOS",
+    about:"ABOUT US"
+};
+
+const fields = {
+    members:[
+        {name:"name",label:"Full Name",type:"text",required:true},
+        {name:"position",label:"Position / Department",type:"text"},
+        {name:"description",label:"About the Member",type:"textarea"},
+        {name:"image",label:"Member Photo",type:"file",required:true}
+    ],
+    achievements:[
+        {name:"title",label:"Achievement Title",type:"text",required:true},
+        {name:"date",label:"Date",type:"text"},
+        {name:"description",label:"Description",type:"textarea"},
+        {name:"image",label:"Achievement Photo",type:"file",required:true}
+    ]
+};
+
+
+/* AUTHENTICATION */
+
+onAuthStateChanged(auth,async user=>{
+    currentUser = user;
+
+    if(!user){
+        currentRole = null;
+        listenersStarted = false;
+        updateLoginButtons();
+
+        if(activePanel) renderPanel(activePanel);
+        return;
+    }
+
+    try {
+        const roleSnapshot = await get(
+            ref(db,"users/"+user.uid+"/role")
+        );
+
+        if(!roleSnapshot.exists()){
+            await signOut(auth);
+            alert("Your account role is not registered.");
+            return;
+        }
+
+        currentRole = roleSnapshot.val();
+
+        if(currentRole !== "admin" && currentRole !== "member"){
+            await signOut(auth);
+            alert("Invalid account role.");
+            return;
+        }
+
+        updateLoginButtons();
+        startListeners();
+
+        if(activePanel){
+            renderPanel(activePanel);
+        }
+
+    } catch(error){
+        console.error(error);
+        alert("Unable to verify your account role.");
+        await signOut(auth);
+    }
+});
+
+
+function updateLoginButtons(){
+    document.getElementById("loginNav")
+        .classList.toggle("hidden",!!currentUser);
+
+    document.getElementById("logoutNav")
+        .classList.toggle("hidden",!currentUser);
+
+    document.getElementById("panelLoginButton")
+        .classList.toggle("hidden",!!currentUser);
+}
+
+
+/* LOGIN */
+
+window.showLogin = function(){
+    document.getElementById("loginScreen")
+        .classList.remove("hidden");
+
+    document.getElementById("loginStatus").textContent = "";
+};
+
+window.hideLogin = function(){
+    document.getElementById("loginScreen")
+        .classList.add("hidden");
+};
+
+document.getElementById("loginForm")
+.addEventListener("submit",async event=>{
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    const status = document.getElementById("loginStatus");
+    const button = document.getElementById("loginButton");
+
+    const email = hiddenEmail(username);
+
+    if(!email){
+        status.textContent = "Invalid username.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Signing in...";
+
+    try {
+        await signInWithEmailAndPassword(auth,email,password);
+        hideLogin();
+        document.getElementById("loginForm").reset();
+    } catch(error){
+        console.error(error);
+        status.textContent = "Login failed: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+
+window.logout = async function(){
+    try {
+        await signOut(auth);
+
+        currentRole = null;
+        currentAlbumId = null;
+
+        alert("You have logged out.");
+        updateLoginButtons();
+
+        if(activePanel){
+            renderPanel(activePanel);
+        }
+    } catch(error){
+        alert(error.message);
+    }
+};
+
+
+/* DATABASE LISTENERS */
+
+function startListeners(){
+    if(listenersStarted) return;
+    listenersStarted = true;
+
+    [
+        "galleryAlbums",
+        "galleryPhotos",
+        "members",
+        "achievements"
+    ].forEach(type=>{
+        onValue(ref(db,type),snapshot=>{
+            collections[type] = snapshot.val() || {};
+
+            if(activePanel === "gallery" &&
+               (type === "galleryAlbums" || type === "galleryPhotos")){
+                renderPanel("gallery");
+            }
+
+            if(activePanel === type){
+                renderPanel(type);
+            }
+        },error=>console.error(error));
+    });
+
+    onValue(ref(db,"about"),snapshot=>{
+        collections.about = snapshot.val() || {
+            text:"Welcome to Finance Family!"
+        };
+
+        if(activePanel === "about"){
+            renderPanel("about");
+        }
+    },error=>console.error(error));
+}
+
+
+/* NAVIGATION */
+
+window.openPanel = function(type){
+    activePanel = type;
+    currentAlbumId = null;
+
+    document.getElementById("contentPanel")
+        .classList.remove("hidden");
+
+    renderPanel(type);
+};
+
+window.closePanel = function(){
+    document.getElementById("contentPanel")
+        .classList.add("hidden");
+
+    activePanel = "";
+    currentAlbumId = null;
+};
+
+function escapeHTML(value=""){
+    return String(value).replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+
+/* ABOUT TEXT FORMAT */
+
+function formatAboutText(text=""){
+    return String(text)
+        .split(/\n\s*\n/)
+        .map(paragraph=>{
+            const safe = escapeHTML(paragraph).replace(/\n/g,"<br>");
+            return `<p>${safe}</p>`;
+        })
+        .join("");
+}
+
+
+/* YOUTUBE URL */
+
+function youtubeEmbed(url=""){
+    try {
+        const parsed = new URL(url);
+        let id = "";
+
+        if(parsed.hostname === "youtu.be" ||
+           parsed.hostname === "www.youtu.be"){
+            id = parsed.pathname.slice(1);
+        } else if(
+            parsed.hostname === "youtube.com" ||
+            parsed.hostname === "www.youtube.com" ||
+            parsed.hostname === "m.youtube.com" ||
+            parsed.hostname === "music.youtube.com"
+        ){
+            id = parsed.searchParams.get("v") || "";
+
+            if(!id && parsed.pathname.includes("/embed/")){
+                id = parsed.pathname.split("/embed/")[1];
+            }
+
+            if(!id && parsed.pathname.includes("/shorts/")){
+                id = parsed.pathname.split("/shorts/")[1];
+            }
+        }
+
+        id = id.split(/[?&/]/)[0];
+
+        if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){
+            return "";
+        }
+
+        return "https://www.youtube.com/embed/"+id;
+
+    } catch {
+        return "";
+    }
+}
+
+
+/* RENDER CONTENT */
+
+function renderPanel(type){
+    activePanel = type;
+
+    const body = document.getElementById("panelBody");
+
+    body.classList.toggle("about-panel-body",type === "about");
+
+    document.getElementById("panelTitle").textContent =
+        type === "gallery" && currentAlbumId
+        ? collections.galleryAlbums[currentAlbumId]?.title || "ALBUM"
+        : titles[type];
+
+    const isAdmin = currentRole === "admin";
+
+    let html = "";
+
+    if(type !== "about"){
+        html = `
+            <div class="panel-intro">
+                <h2>${type === "gallery" ? "Our Memories" : titles[type]}</h2>
+                <p>${currentUser
+                    ? (isAdmin ? "ADMIN ACCESS" : "MEMBER VIEWING ACCESS")
+                    : "PLEASE LOG IN TO CONTINUE"}
+                </p>
+            </div>
+        `;
+    }
+
+    if(!currentUser){
+        body.innerHTML = html + `
+            <div class="empty">
+                <h3>MEMBERS ONLY</h3>
+                <p>Please log in to access Finance Family content.</p>
+                <button class="primary-btn" onclick="showLogin()">LOGIN</button>
+            </div>
+        `;
+        return;
+    }
+
+    if(type === "gallery"){
+        renderGallery(body,html,isAdmin);
+        return;
+    }
+
+    if(type === "about"){
+        const aboutText =
+            collections.about?.text || "Welcome to Finance Family!";
+
+        body.innerHTML = `
+            <div class="about-layout">
+
+                ${isAdmin ? `
+                    <div class="about-edit-area">
+                        <button class="primary-btn" onclick="editAbout()">
+                            EDIT ABOUT US
+                        </button>
+                    </div>
+                ` : ""}
+
+                <div class="about-content">
+                    <div class="about-content-text">
+                        ${formatAboutText(aboutText)}
+                    </div>
+                </div>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    /*
+       VIDEOS ARE READ FROM VIDEO_LINKS ABOVE.
+       OTHER CONTENT IS READ FROM FIREBASE.
+    */
+
+    if(isAdmin && type !== "videos"){
+        html += `
+            <div class="add-area">
+                <button class="primary-btn"
+                        onclick="openAddForm('${type}')">
+                    + ADD ${type.slice(0,-1).toUpperCase()}
+                </button>
+            </div>
+        `;
+    }
+
+    const entries = type === "videos"
+        ? VIDEO_LINKS.map((video,index)=>[index,video])
+        : Object.entries(collections[type] || {})
+            .filter(([,item])=>item);
+
+    if(!entries.length){
+        body.innerHTML = html + `
+            <div class="empty">
+                No content has been added yet.
+            </div>
+        `;
+        return;
+    }
+
+    html += `<div class="grid">`;
+
+    entries.forEach(([id,item])=>{
+
+        /* VIDEO DISPLAY */
+
+
+/* VIDEO DISPLAY */
+
+if(type === "videos"){
+    html += `
+        <article class="item-card video-card">
+
+            <div class="video-frame">
+                <video
+                    controls
+                    preload="metadata"
+                    style="width:100%;height:100%;object-fit:contain;">
+
+                    <source
+                        src="${escapeHTML(item.url)}"
+                        type="video/mp4">
+
+                    Your browser does not support video playback.
+                </video>
+            </div>
+
+            <div class="item-info">
+                <h3>${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.description || "")}</p>
+            </div>
+
+        </article>
+    `;
+
+    return;
+}
+
+
+        /* MEMBERS AND ACHIEVEMENTS */
+
+        const image = item.imageData || item.photoURL || "";
+
+        html += `
+            <article class="item-card">
+                ${image ? `
+                    <img
+                        src="${image}"
+                        alt="Photo"
+                        onclick="viewImage('${type}','${id}')"
+                    >
+                ` : ""}
+
+                <div class="item-info">
+                    <h3>${escapeHTML(item.name || item.title || "Untitled")}</h3>
+
+                    ${item.position ? `
+                        <div class="item-date">${escapeHTML(item.position)}</div>
+                    ` : ""}
+
+                    ${item.date ? `
+                        <div class="item-date">${escapeHTML(item.date)}</div>
+                    ` : ""}
+
+                    <p>${escapeHTML(item.description || "")}</p>
+                    ${adminButtons(type,id)}
+                </div>
+            </article>
+        `;
+    });
+
+    html += `</div>`;
+    body.innerHTML = html;
+}
+
+
+/* GALLERY */
+
+function renderGallery(body,html,isAdmin){
+
+    if(currentAlbumId){
+        const album = collections.galleryAlbums[currentAlbumId];
+
+        if(!album){
+            currentAlbumId = null;
+            renderPanel("gallery");
+            return;
+        }
+
+        const photos = collections.galleryPhotos[currentAlbumId] || {};
+        const entries = Object.entries(photos).filter(([,photo])=>photo);
+
+        html += `
+            <button class="outline-btn back-albums"
+                    onclick="backToAlbums()">
+                ← BACK TO ALBUMS
+            </button>
+
+            <div class="panel-intro">
+                <h2>${escapeHTML(album.title)}</h2>
+                <p>${escapeHTML(album.description || "")}</p>
+            </div>
+
+            ${isAdmin ? `
+                <div class="add-area">
+                    <button class="primary-btn" onclick="openPhotoForm()">
+                        + ADD PHOTOS
+                    </button>
+                </div>
+            ` : ""}
+        `;
+
+        if(!entries.length){
+            html += `
+                <div class="empty">
+                    <h3>NO PHOTOS YET</h3>
+                    <p>Photos for this album have not been uploaded.</p>
+                </div>
+            `;
+
+            body.innerHTML = html;
+            return;
+        }
+
+        html += `<div class="photo-grid">`;
+
+        entries.forEach(([id,photo])=>{
+            html += `
+                <article class="photo-only-card">
+                    <img
+                        src="${photo.imageData}"
+                        alt="Finance Family memory"
+                        onclick="viewAlbumPhoto('${currentAlbumId}','${id}')"
+                    >
+
+                    ${isAdmin ? `
+                        <div class="photo-delete">
+                            <button type="button"
+                                onclick="deleteAlbumPhoto('${currentAlbumId}','${id}')">
+                                DELETE
+                            </button>
+                        </div>
+                    ` : ""}
+                </article>
+            `;
+        });
+
+        html += `</div>`;
+        body.innerHTML = html;
+        return;
+    }
+
+    if(isAdmin){
+        html += `
+            <div class="add-area">
+                <button class="primary-btn" onclick="openAlbumForm()">
+                    + CREATE ALBUM
+                </button>
+            </div>
+        `;
+    }
+
+    const albums = Object.entries(collections.galleryAlbums || {})
+        .filter(([,album])=>album);
+
+    if(!albums.length){
+        body.innerHTML = html + `
+            <div class="empty">
+                <h3>WELCOME TO OUR GALLERY</h3>
+                <p>No albums have been created yet.</p>
+            </div>
+        `;
+        return;
+    }
+
+    html += `<div class="grid">`;
+
+    albums.forEach(([id,album])=>{
+        const count =
+            Object.keys(collections.galleryPhotos[id] || {}).length;
+
+        html += `
+            <article class="album-card"
+                     onclick="openAlbum('${id}')">
+
+                <div class="album-cover">
+                    <img
+                        src="${album.coverImageData || ''}"
+                        alt="${escapeHTML(album.title)}"
+                    >
+                </div>
+
+                <div class="album-info">
+                    <h3>${escapeHTML(album.title)}</h3>
+
+                    <div class="album-count">
+                        ${count} PHOTO${count === 1 ? "" : "S"}
+                    </div>
+
+                    ${isAdmin ? `
+                        <div class="admin-actions"
+                             onclick="event.stopPropagation()">
+                            <button type="button"
+                                    onclick="event.stopPropagation();editAlbum('${id}')">
+                                EDIT
+                            </button>
+
+                            <button type="button"
+                                    class="delete"
+                                    onclick="event.stopPropagation();deleteAlbum('${id}')">
+                                DELETE
+                            </button>
+                        </div>
+                    ` : ""}
+                </div>
+            </article>
+        `;
+    });
+
+    html += `</div>`;
+    body.innerHTML = html;
+}
+
+
+/* ALBUM NAVIGATION */
+
+window.openAlbum = function(id){
+    currentAlbumId = id;
+    renderPanel("gallery");
+    document.getElementById("panelBody").scrollTop = 0;
+};
+
+window.backToAlbums = function(){
+    currentAlbumId = null;
+    renderPanel("gallery");
+};
+
+function adminButtons(type,id){
+    if(currentRole !== "admin") return "";
+
+    return `
+        <div class="admin-actions">
+            <button type="button" onclick="editItem('${type}','${id}')">EDIT</button>
+            <button type="button" class="delete"
+                    onclick="deleteItem('${type}','${id}')">
+                DELETE
+            </button>
+        </div>
+    `;
+}
+
+
+/* PHOTO VIEWER */
+
+window.viewImage = function(type,id){
+    const item = collections[type]?.[id];
+    const image = item?.imageData || item?.photoURL;
+
+    if(!image) return;
+
+    lightboxPhotos = [image];
+    lightboxIndex = 0;
+    showLightbox();
+};
+
+window.viewAlbumPhoto = function(albumId,photoId){
+    const photos = collections.galleryPhotos[albumId] || {};
+
+    lightboxPhotos = Object.values(photos)
+        .filter(photo=>photo?.imageData)
+        .map(photo=>photo.imageData);
+
+    const clickedPhoto = photos[photoId]?.imageData;
+    lightboxIndex = lightboxPhotos.indexOf(clickedPhoto);
+
+    if(lightboxIndex < 0) lightboxIndex = 0;
+
+    showLightbox();
+};
+
+function showLightbox(){
+    if(!lightboxPhotos.length) return;
+
+    document.getElementById("lightboxImage").src =
+        lightboxPhotos[lightboxIndex];
+
+    document.getElementById("lightboxCounter").textContent =
+        (lightboxIndex+1)+" / "+lightboxPhotos.length;
+
+    const showArrows = lightboxPhotos.length > 1;
+
+    document.querySelector(".lightbox-prev").style.display =
+        showArrows ? "flex" : "none";
+
+    document.querySelector(".lightbox-next").style.display =
+        showArrows ? "flex" : "none";
+
+    document.getElementById("lightbox")
+        .classList.remove("hidden");
+}
+
+window.changePhoto = function(direction){
+    if(!lightboxPhotos.length) return;
+
+    lightboxIndex += direction;
+
+    if(lightboxIndex < 0){
+        lightboxIndex = lightboxPhotos.length-1;
+    }
+
+    if(lightboxIndex >= lightboxPhotos.length){
+        lightboxIndex = 0;
+    }
+
+    showLightbox();
+};
+
+window.closeLightbox = function(){
+    document.getElementById("lightbox")
+        .classList.add("hidden");
+
+    document.getElementById("lightboxImage").src = "";
+};
+
+
+/* ADMIN VERIFICATION */
+
+async function verifyAdmin(){
+    if(!auth.currentUser || currentRole !== "admin"){
+        alert("Only the administrator can make changes.");
+        return false;
+    }
+
+    const snapshot = await get(
+        ref(db,"users/"+auth.currentUser.uid+"/role")
+    );
+
+    if(snapshot.val() !== "admin"){
+        alert("Admin permission could not be verified.");
+        return false;
+    }
+
+    return true;
+}
+
+
+/* IMAGE COMPRESSION */
+
+function compressImage(file){
+    return new Promise((resolve,reject)=>{
+        if(!file || !file.type.startsWith("image/")){
+            reject(new Error("Please select a valid image."));
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = event=>{
+            const img = new Image();
+
+            img.onload = ()=>{
+                const canvas = document.createElement("canvas");
+                const maxWidth = 1000;
+
+                let width = img.width;
+                let height = img.height;
+
+                if(width > maxWidth){
+                    height = Math.round(height*maxWidth/width);
+                    width = maxWidth;
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+
+                const context = canvas.getContext("2d");
+
+                if(!context){
+                    reject(new Error("Unable to process this image."));
+                    return;
+                }
+
+                context.drawImage(img,0,0,width,height);
+
+                let quality = .75;
+                let imageData = canvas.toDataURL("image/jpeg",quality);
+
+                while(imageData.length > 650000 && quality > .25){
+                    quality -= .08;
+                    imageData = canvas.toDataURL("image/jpeg",quality);
+                }
+
+                if(imageData.length > 750000){
+                    reject(new Error(
+                        "Image is too large. Please choose a smaller photo."
+                    ));
+                    return;
+                }
+
+                resolve(imageData);
+            };
+
+            img.onerror = ()=>reject(
+                new Error("Unable to read this image.")
+            );
+
+            img.src = event.target.result;
+        };
+
+        reader.onerror = ()=>reject(
+            new Error("Unable to load image.")
+        );
+
+        reader.readAsDataURL(file);
+    });
+}
+
+
+/* ALBUM FORMS */
+
+window.openAlbumForm = async function(){
+    if(!await verifyAdmin()) return;
+
+    showForm("CREATE NEW ALBUM",`
+        <label>Album Name</label>
+        <input name="title" type="text" required>
+
+        <label>Album Description</label>
+        <textarea name="description"></textarea>
+
+        <label>Album Cover Photo</label>
+        <input name="cover" type="file" accept="image/*" required>
+    `,"album");
+};
+
+window.editAlbum = async function(id){
+    if(!await verifyAdmin()) return;
+
+    const album = collections.galleryAlbums[id];
+    if(!album) return;
+
+    showForm("EDIT ALBUM",`
+        <label>Album Name</label>
+        <input name="title"
+               type="text"
+               value="${escapeHTML(album.title)}"
+               required>
+
+        <label>Album Description</label>
+        <textarea name="description">${escapeHTML(album.description || "")}</textarea>
+
+        <label>Change Album Cover (optional)</label>
+        <input name="cover" type="file" accept="image/*">
+
+        <p style="font-size:11px;color:#c0a9a0">
+            Leave the cover photo empty if you want to keep the current cover.
+        </p>
+    `,"album",id);
+};
+
+window.openPhotoForm = async function(){
+    if(currentRole !== "admin" || !currentAlbumId) return;
+    if(!await verifyAdmin()) return;
+
+    showForm("ADD PHOTOS TO ALBUM",`
+        <label>Select Photos</label>
+        <input
+            name="photos"
+            type="file"
+            accept="image/*"
+            multiple
+            required
+        >
+
+        <p style="font-size:11px;color:#c0a9a0">
+            You can select multiple photos at once.
+        </p>
+    `,"albumPhotos");
+};
+
+
+/* OTHER CONTENT FORMS */
+
+window.openAddForm = async function(type){
+    if(!await verifyAdmin()) return;
+
+    if(!fields[type]) return;
+
+    currentEditId = null;
+    currentEditType = type;
+
+    document.getElementById("formTitle").textContent =
+        "ADD "+type.toUpperCase();
+
+    document.getElementById("formStatus").textContent = "";
+
+    buildFields(type,null);
+
+    document.getElementById("formModal")
+        .classList.remove("hidden");
+};
+
+function buildFields(type,item){
+    const container = document.getElementById("dynamicFields");
+    container.innerHTML = "";
+
+    fields[type].forEach(field=>{
+        const label = document.createElement("label");
+        label.textContent = field.label;
+        container.appendChild(label);
+
+        let input;
+
+        if(field.type === "textarea"){
+            input = document.createElement("textarea");
+            input.value = item?.[field.name] || "";
+        } else {
+            input = document.createElement("input");
+            input.type = field.type;
+
+            if(field.type !== "file"){
+                input.value = item?.[field.name] || "";
+            }
+        }
+
+        input.name = field.name;
+
+        if(field.required &&
+           !(field.type === "file" && item?.imageData)){
+            input.required = true;
+        }
+
+        if(field.type === "file" && item?.imageData){
+            label.textContent += " (leave empty to keep current photo)";
+        }
+
+        container.appendChild(input);
+    });
+}
+
+
+/* ABOUT US EDITING */
+
+window.editAbout = async function(){
+    if(!await verifyAdmin()) return;
+
+    currentEditType = "about";
+    currentEditId = null;
+
+    document.getElementById("formTitle").textContent =
+        "EDIT ABOUT US";
+
+    document.getElementById("dynamicFields").innerHTML = `
+        <label>About Finance Family</label>
+        <textarea name="aboutText" required>${escapeHTML(
+            collections.about?.text || ""
+        )}</textarea>
+    `;
+
+    document.getElementById("formStatus").textContent = "";
+
+    document.getElementById("formModal")
+        .classList.remove("hidden");
+};
+
+
+/* SHOW FORM */
+
+function showForm(title,fieldsHTML,type,id=null){
+    currentEditType = type;
+    currentEditId = id;
+
+    document.getElementById("formTitle").textContent = title;
+    document.getElementById("dynamicFields").innerHTML = fieldsHTML;
+    document.getElementById("formStatus").textContent = "";
+
+    const form = document.getElementById("contentForm");
+    form.reset();
+
+    document.getElementById("saveButton").disabled = false;
+
+    document.getElementById("formModal")
+        .classList.remove("hidden");
+}
+
+window.closeForm = function(){
+    document.getElementById("formModal")
+        .classList.add("hidden");
+
+    document.getElementById("contentForm").reset();
+    document.getElementById("dynamicFields").innerHTML = "";
+    document.getElementById("formStatus").textContent = "";
+
+    document.getElementById("saveButton").disabled = false;
+
+    currentEditId = null;
+    currentEditType = null;
+};
+
+
+/* SAVE CONTENT */
+
+document.getElementById("contentForm")
+.addEventListener("submit",async event=>{
+    event.preventDefault();
+
+    const form = event.currentTarget;
+
+    const type = currentEditType;
+    if(!type) return;
+
+    const button = document.getElementById("saveButton");
+    const status = document.getElementById("formStatus");
+
+    button.disabled = true;
+    status.textContent = "Verifying administrator...";
+
+    try {
+        if(!await verifyAdmin()){
+            throw new Error("Administrator verification failed.");
+        }
+
+        const formData = new FormData(form);
+
+        /* SAVE ALBUM */
+
+        if(type === "album"){
+            const title = String(formData.get("title") || "").trim();
+            const description = String(formData.get("description") || "").trim();
+            const file = form.querySelector('[name="cover"]')?.files?.[0];
+
+            if(!title){
+                throw new Error("Please enter an album name.");
+            }
+
+            const payload = {
+                title,
+                description,
+                updatedAt:Date.now()
+            };
+
+            if(file){
+                status.textContent = "Processing album cover...";
+                payload.coverImageData = await compressImage(file);
+            } else if(currentEditId){
+                payload.coverImageData =
+                    collections.galleryAlbums[currentEditId]?.coverImageData || "";
+            } else {
+                throw new Error("Please choose an album cover photo.");
+            }
+
+            if(currentEditId){
+                status.textContent = "Updating album...";
+
+                await update(
+                    ref(db,"galleryAlbums/"+currentEditId),
+                    payload
+                );
+            } else {
+                status.textContent = "Creating album...";
+
+                payload.createdAt = Date.now();
+
+                await set(push(ref(db,"galleryAlbums")),payload);
+            }
+
+            closeForm();
+            return;
+        }
+
+        /* SAVE ALBUM PHOTOS */
+
+        if(type === "albumPhotos"){
+            if(!currentAlbumId){
+                throw new Error("Please open an album first.");
+            }
+
+            const files = Array.from(
+                form.querySelector('[name="photos"]').files
+            );
+
+            if(!files.length){
+                throw new Error("Please select at least one photo.");
+            }
+
+            for(let i=0;i<files.length;i++){
+                status.textContent =
+                    "Processing photo "+(i+1)+" of "+files.length+"...";
+
+                const imageData = await compressImage(files[i]);
+
+                status.textContent =
+                    "Saving photo "+(i+1)+" of "+files.length+"...";
+
+                const photoRef = push(
+                    ref(db,"galleryPhotos/"+currentAlbumId)
+                );
+
+                await set(photoRef,{
+                    imageData,
+                    createdAt:Date.now()
+                });
+            }
+
+            closeForm();
+            return;
+        }
+
+        /* SAVE ABOUT */
+
+        if(type === "about"){
+            const textValue =
+                form.querySelector('[name="aboutText"]').value.trim();
+
+            await set(ref(db,"about"),{
+                text:textValue,
+                updatedAt:Date.now()
+            });
+
+            closeForm();
+            return;
+        }
+
+        /* SAVE OTHER CONTENT */
+
+        if(!fields[type]){
+            throw new Error("Invalid content type.");
+        }
+
+        const payload = {};
+
+        fields[type].forEach(field=>{
+            if(field.type !== "file"){
+                payload[field.name] =
+                    String(formData.get(field.name) || "").trim();
+            }
+        });
+
+        const file = form.querySelector('[name="image"]')?.files?.[0];
+
+        if(file){
+            status.textContent = "Processing photo...";
+            payload.imageData = await compressImage(file);
+        } else if(currentEditId){
+            payload.imageData =
+                collections[type][currentEditId]?.imageData || "";
+        } else {
+            throw new Error("Please choose a photo.");
+        }
+
+        payload.updatedAt = Date.now();
+
+        if(currentEditId){
+            await update(
+                ref(db,type+"/"+currentEditId),
+                payload
+            );
+        } else {
+            payload.createdAt = Date.now();
+            await set(push(ref(db,type)),payload);
+        }
+
+        closeForm();
+
+    } catch(error){
+        console.error("SAVE ERROR:",error);
+
+        status.textContent =
+            error.message || "Unable to save content.";
+
+        button.disabled = false;
+    }
+});
+
+
+/* EDIT ITEMS */
+
+window.editItem = async function(type,id){
+    if(!await verifyAdmin()) return;
+
+    const item = collections[type]?.[id];
+    if(!item || !fields[type]) return;
+
+    currentEditId = id;
+    currentEditType = type;
+
+    document.getElementById("formTitle").textContent =
+        "EDIT "+type.toUpperCase();
+
+    document.getElementById("formStatus").textContent = "";
+
+    buildFields(type,item);
+
+    document.getElementById("formModal")
+        .classList.remove("hidden");
+};
+
+
+/* DELETE ALBUM */
+
+window.deleteAlbum = async function(id){
+    if(!await verifyAdmin()) return;
+
+    const album = collections.galleryAlbums[id];
+    if(!album) return;
+
+    if(!confirm(
+        "Delete '"+album.title+"' and ALL photos inside it?"
+    )) return;
+
+    try {
+        await remove(ref(db,"galleryPhotos/"+id));
+        await remove(ref(db,"galleryAlbums/"+id));
+
+        if(currentAlbumId === id){
+            currentAlbumId = null;
+        }
+    } catch(error){
+        console.error(error);
+        alert("Unable to delete album: "+error.message);
+    }
+};
+
+
+/* DELETE PHOTO */
+
+window.deleteAlbumPhoto = async function(albumId,photoId){
+    if(!await verifyAdmin()) return;
+
+    if(!confirm("Are you sure you want to delete this photo?")){
+        return;
+    }
+
+    try {
+        await remove(ref(db,"galleryPhotos/"+albumId+"/"+photoId));
+    } catch(error){
+        console.error(error);
+        alert("Unable to delete photo: "+error.message);
+    }
+};
+
+
+/* DELETE ITEM */
+
+window.deleteItem = async function(type,id){
+    if(!await verifyAdmin()) return;
+
+    if(!confirm("Are you sure you want to delete this item?")){
+        return;
+    }
+
+    try {
+        await remove(ref(db,type+"/"+id));
+    } catch(error){
+        console.error(error);
+        alert("Unable to delete: "+error.message);
+    }
+};
+
+
+/* MODAL AND KEYBOARD */
+
+document.getElementById("formModal")
+.addEventListener("click",event=>{
+    if(event.target.id === "formModal"){
+        closeForm();
+    }
+});
+
+document.addEventListener("keydown",event=>{
+    if(event.key === "Escape"){
+        closeLightbox();
+        closeForm();
+        hideLogin();
+    }
+
+    if(!document.getElementById("lightbox")
+        .classList.contains("hidden")){
+
+        if(event.key === "ArrowLeft"){
+            changePhoto(-1);
+        }
+
+        if(event.key === "ArrowRight"){
+            changePhoto(1);
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
